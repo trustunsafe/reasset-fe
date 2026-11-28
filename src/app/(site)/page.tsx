@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { PropertyCard } from "@/components/property-card";
 import { SearchBar } from "@/components/search-bar";
 import { btnOnNavy, btnPrimary, btnSecondary, container, eyebrow } from "@/components/ui";
@@ -6,8 +8,8 @@ import { REGIONS } from "@/lib/ncr";
 import { HELP, STEPS } from "@/lib/content";
 import { stats, upcomingAuctions } from "@/lib/queries";
 
-export default async function Home() {
-  const [s, upcoming] = await Promise.all([stats(), upcomingAuctions(6)]);
+// The listing sections render per request (still served from the hourly cache) so the build never needs the database.
+export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-brand text-white"
@@ -23,13 +25,9 @@ export default async function Home() {
             </p>
           </div>
           <SearchBar />
-          {s.total > 0 && (
-            <div className="flex flex-wrap gap-x-10 gap-y-3 text-white/80">
-              <span><strong className="font-heading text-2xl text-white">{s.total.toLocaleString("en-IN")}</strong> properties listed</span>
-              <span><strong className="font-heading text-2xl text-white">{s.auctions.toLocaleString("en-IN")}</strong> upcoming auctions</span>
-              <span><strong className="font-heading text-2xl text-white">{s.banks.length}</strong> banks</span>
-            </div>
-          )}
+          <Suspense fallback={<div className="h-8" />}>
+            <HeroStats />
+          </Suspense>
         </div>
       </section>
 
@@ -41,13 +39,9 @@ export default async function Home() {
           </div>
           <Link href="/properties?upcoming=1" className="font-semibold">View all upcoming auctions →</Link>
         </div>
-        {upcoming.length ? (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-6">
-            {upcoming.map((p) => <PropertyCard key={p.id} p={p} />)}
-          </div>
-        ) : (
-          <p className="text-body">New auctions are added regularly. <Link href="/properties">Browse all properties</Link>.</p>
-        )}
+        <Suspense fallback={<div className={grid}>{Array.from({ length: 6 }, (_, i) => <div key={i} className="h-[360px] rounded-card bg-surface" />)}</div>}>
+          <Upcoming />
+        </Suspense>
       </section>
 
       <section className="bg-surface">
@@ -56,15 +50,9 @@ export default async function Home() {
             <div className={eyebrow}>Browse by area</div>
             <h2 className="m-0 font-heading text-[clamp(26px,3vw,36px)] font-extrabold">Across Delhi NCR</h2>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-4">
-            {REGIONS.map((r) => (
-              <Link key={r.slug} href={`/properties?region=${r.slug}`}
-                className="flex flex-col gap-1 rounded-card border border-line bg-white p-5 text-ink hover:border-ink hover:text-ink">
-                <span className="font-heading text-lg font-bold">{r.name}</span>
-                <span className="text-sm text-body">{(s.regions[r.slug] ?? 0).toLocaleString("en-IN")} properties</span>
-              </Link>
-            ))}
-          </div>
+          <Suspense fallback={<Areas />}>
+            <AreaCounts />
+          </Suspense>
         </div>
       </section>
 
@@ -109,5 +97,49 @@ export default async function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+const grid = "grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-6";
+
+async function HeroStats() {
+  await connection();
+  const s = await stats();
+  if (!s.total) return null;
+  return (
+    <div className="flex flex-wrap gap-x-10 gap-y-3 text-white/80">
+      <span><strong className="font-heading text-2xl text-white">{s.total.toLocaleString("en-IN")}</strong> properties listed</span>
+      <span><strong className="font-heading text-2xl text-white">{s.auctions.toLocaleString("en-IN")}</strong> upcoming auctions</span>
+      <span><strong className="font-heading text-2xl text-white">{s.banks.length}</strong> banks</span>
+    </div>
+  );
+}
+
+async function Upcoming() {
+  await connection();
+  const upcoming = await upcomingAuctions(6);
+  return upcoming.length ? (
+    <div className={grid}>{upcoming.map((p) => <PropertyCard key={p.id} p={p} />)}</div>
+  ) : (
+    <p className="text-body">New auctions are added regularly. <Link href="/properties">Browse all properties</Link>.</p>
+  );
+}
+
+async function AreaCounts() {
+  await connection();
+  return <Areas counts={(await stats()).regions} />;
+}
+
+function Areas({ counts }: { counts?: Record<string, number> }) {
+  return (
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-4">
+      {REGIONS.map((r) => (
+        <Link key={r.slug} href={`/properties?region=${r.slug}`}
+          className="flex flex-col gap-1 rounded-card border border-line bg-white p-5 text-ink hover:border-ink hover:text-ink">
+          <span className="font-heading text-lg font-bold">{r.name}</span>
+          <span className="text-sm text-body">{counts ? `${(counts[r.slug] ?? 0).toLocaleString("en-IN")} properties` : "\u00a0"}</span>
+        </Link>
+      ))}
+    </div>
   );
 }
