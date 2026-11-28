@@ -27,11 +27,11 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin"
       </div>
       <div className="flex flex-col gap-3">
         {rows.map((m) => (
-          <div key={m.id} className={`rounded-card border bg-white p-5 ${m.status === "new" ? "border-copper" : "border-line"}`}>
+          <div key={m.id} className={`rounded-card border bg-white p-5 ${m.status === "new" ? "border-gold" : "border-line"}`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex flex-col gap-0.5">
                 <div className="font-semibold">
-                  {m.fullName} {m.status === "new" && <span className="ml-1 rounded-full bg-copper px-2 py-0.5 text-xs text-white">New</span>}
+                  {m.fullName} {m.status === "new" && <span className="ml-1 rounded-full bg-gold px-2 py-0.5 text-xs text-white">New</span>}
                 </div>
                 <div className="text-sm text-body">
                   <a href={`tel:+91${m.mobile}`}>{m.mobile}</a>

@@ -21,7 +21,7 @@ export const priceOf = (p: Pick<Card, "price" | "reservePrice">) =>
 export function AuctionBadge({ at, upcoming }: { at: Date | null; upcoming: boolean }) {
   if (!at) return null;
   return (
-    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${upcoming ? "bg-copper text-white" : "bg-surface text-muted"}`}>
+    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${upcoming ? "bg-gold text-ink" : "bg-surface text-muted"}`}>
       {upcoming ? `Auction ${fmtDay(at)}` : "Auction held"}
     </span>
   );

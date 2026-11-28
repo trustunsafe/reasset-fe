@@ -29,7 +29,7 @@ export default function HowItWorks() {
       <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-6 p-0">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex flex-col gap-3 rounded-card border border-line p-6">
-            <span className="font-heading text-4xl font-extrabold text-copper">{i + 1}</span>
+            <span className="font-heading text-4xl font-extrabold text-gold">{i + 1}</span>
             <h2 className="m-0 font-heading text-xl font-bold">{s.title}</h2>
             <p className="m-0 leading-[1.6] text-body">{s.text}</p>
           </li>
@@ -41,7 +41,7 @@ export default function HowItWorks() {
         {FAQ.map(([q, a]) => (
           <details key={q} className="group border-b border-line py-4">
             <summary className="cursor-pointer list-none font-heading text-lg font-bold marker:hidden">
-              <span className="mr-2 inline-block text-copper transition-transform group-open:rotate-45">+</span>{q}
+              <span className="mr-2 inline-block text-gold transition-transform group-open:rotate-45">+</span>{q}
             </summary>
             <p className="m-0 mt-3 leading-[1.7] text-body">{a}</p>
           </details>
@@ -57,7 +57,7 @@ export default function HowItWorks() {
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {HELP.map(([t, d]) => (
             <li key={t} className="flex gap-3">
-              <span className="mt-2 size-2 flex-none rotate-45 bg-copper" aria-hidden />
+              <span className="mt-2 size-2 flex-none rotate-45 bg-gold" aria-hidden />
               <span><strong>{t}.</strong> <span className="text-body">{d}</span></span>
             </li>
           ))}

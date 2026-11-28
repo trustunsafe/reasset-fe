@@ -12,7 +12,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       <header className="border-b border-line-header bg-white">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-3">
           <div className="flex items-center gap-8">
-            <Brand size={26} />
+            <Brand width={120} />
             <nav className="flex gap-6 text-[15px] font-medium">
               <Link href="/admin" className="text-ink hover:text-accent">Enquiries</Link>
               <Link href="/admin/properties" className="text-ink hover:text-accent">Properties</Link>

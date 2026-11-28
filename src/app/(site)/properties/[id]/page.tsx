@@ -135,7 +135,7 @@ async function Detail({ params }: { params: PageProps<"/properties/[id]">["param
               <a href={listingUrl(p.id)} target="_blank" rel="noopener noreferrer">View the listing and sale notice on BAANKNET ↗</a>
             </p>
             <p className="m-0 text-sm text-muted">
-              Details are copied as published and may change. Reasset is not the seller or auctioneer. Bank auction properties are sold on an
+              Details are copied as published and may change. ReAsset is not the seller or auctioneer. Bank auction properties are sold on an
               &ldquo;as is where is&rdquo; basis: verify the title, dues and possession status, and read the bank&apos;s sale notice before you bid.
             </p>
           </section>

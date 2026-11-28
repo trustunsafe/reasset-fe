@@ -7,7 +7,7 @@ export function Consent({ checked, onChange }: { checked: boolean; onChange: (v:
     <label className="flex items-start gap-2.5 text-sm leading-[1.5] text-strong">
       <input type="checkbox" required checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-[3px] size-4 flex-none" />
       <span>
-        I agree to be contacted by Reasset via call, SMS, WhatsApp and email. See our <Link href="/privacy">Privacy Policy</Link>.
+        I agree to be contacted by ReAsset via call, SMS, WhatsApp and email. See our <Link href="/privacy">Privacy Policy</Link>.
       </span>
     </label>
   );

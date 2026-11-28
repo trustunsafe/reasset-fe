@@ -16,10 +16,10 @@
   --color-strong: #2a3142;
   --color-body: #4f5566;
   --color-muted: #6b7080;
-  /* Copper */
-  --color-copper: #b9834a; /* logo roof, rules, badges (decorative; not for small text on white) */
-  --color-copper-light: #d9b98f; /* text and lines on navy */
-  --color-accent: #8a5a2b; /* eyebrows, links: copper dark enough for text on white */
+  /* Gold (from the logo) */
+  --color-gold: #c9971f; /* roof, rules, badges (with navy text), eyebrows on navy. Not for small text on white */
+  --color-cream: #f7f1e3; /* logo letters on navy */
+  --color-accent: #86620f; /* eyebrows and links on white: gold darkened for contrast */
   --color-danger: #c4213f;
   --color-success: #1f7a4d;
   /* Surfaces */

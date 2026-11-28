@@ -18,7 +18,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-line-header bg-white/96 backdrop-blur">
       <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-6 px-6 py-3">
-        <Brand />
+        <Brand width={150} priority />
         <nav className="hidden items-center gap-7 text-[15px] font-medium nav:flex">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="text-ink hover:text-accent">{n.label}</Link>

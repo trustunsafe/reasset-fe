@@ -1,4 +1,4 @@
-# Reasset website
+# ReAsset website
 
 Bank auction properties across Delhi NCR, synced daily from BAANKNET, with enquiry capture and a team dashboard.
 
@@ -31,7 +31,7 @@ pnpm dev
 | What | Where |
 |---|---|
 | Colors, fonts, radii | `src/app/globals.css` (`@theme`) |
-| Logo (roofline 1a) | `src/components/logo.tsx`, favicon `src/app/icon.svg` |
+| Logo (client PNG exports) | `src/assets/logo-navy.png`, `logo-reversed.png` (used by `src/components/logo.tsx` and the share image); favicon `src/app/icon.svg` |
 | Email / OG colors | `src/lib/brand.ts` |
 | NCR regions and districts | `src/lib/ncr.ts` |
 | Public queries (cached, tag `properties`) | `src/lib/queries.ts` |

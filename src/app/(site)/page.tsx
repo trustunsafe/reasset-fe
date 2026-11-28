@@ -14,7 +14,7 @@ export default async function Home() {
         style={{ background: "radial-gradient(ellipse 60% 60% at 70% 40%, #b9834a22, transparent 70%), linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 56px 56px, #0e1a33" }}>
         <div className={`${container} flex flex-col gap-8 py-[clamp(56px,9vw,112px)]`}>
           <div className="flex max-w-[820px] flex-col gap-5">
-            <div className="text-sm font-semibold tracking-[0.16em] text-copper-light uppercase">Delhi NCR · Updated daily</div>
+            <div className="text-sm font-semibold tracking-[0.16em] text-gold uppercase">Delhi NCR · Updated daily</div>
             <h1 className="m-0 font-heading text-[clamp(36px,5.4vw,64px)] leading-[1.06] font-extrabold text-balance">
               Bank auction properties across Delhi NCR.
             </h1>
@@ -78,7 +78,7 @@ export default async function Home() {
         <ol className="m-0 flex list-none flex-col gap-0 p-0">
           {STEPS.map((step, i) => (
             <li key={step.title} className="flex gap-5 border-t border-line py-5 first:border-t-2 first:border-ink">
-              <span className="font-heading text-3xl font-extrabold text-copper">{i + 1}</span>
+              <span className="font-heading text-3xl font-extrabold text-gold">{i + 1}</span>
               <div className="flex flex-col gap-1">
                 <h3 className="m-0 font-heading text-lg font-bold">{step.title}</h3>
                 <p className="m-0 leading-[1.6] text-body">{step.text}</p>
@@ -91,17 +91,17 @@ export default async function Home() {
       <section className={`${container} pb-[clamp(56px,8vw,104px)]`}>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] gap-10 rounded-panel bg-brand p-[clamp(28px,5vw,56px)] text-white">
           <div className="flex flex-col gap-5">
-            <div className="text-sm font-semibold tracking-[0.16em] text-copper-light uppercase">How Reasset helps</div>
+            <div className="text-sm font-semibold tracking-[0.16em] text-gold uppercase">How ReAsset helps</div>
             <h2 className="m-0 font-heading text-[clamp(26px,3vw,36px)] font-extrabold text-balance">Buying at auction is different. We take you through it.</h2>
             <div className="flex flex-wrap gap-3">
-              <Link href="/contact" className={`${btnPrimary} bg-white! text-ink! hover:bg-copper-light!`}>Talk to an advisor</Link>
+              <Link href="/contact" className={`${btnPrimary} bg-white! text-ink! hover:bg-gold!`}>Talk to an advisor</Link>
               <Link href="/properties" className={btnOnNavy}>Browse properties</Link>
             </div>
           </div>
           <ul className="m-0 flex list-none flex-col gap-4 p-0">
             {HELP.map(([t, d]) => (
               <li key={t} className="flex gap-3">
-                <span className="mt-2 size-2 flex-none rotate-45 bg-copper" aria-hidden />
+                <span className="mt-2 size-2 flex-none rotate-45 bg-gold" aria-hidden />
                 <span><strong className="text-white">{t}.</strong> <span className="text-white/75">{d}</span></span>
               </li>
             ))}
