@@ -51,7 +51,7 @@ async function Detail({ params }: { params: PageProps<"/properties/[id]">["param
       ["Sale under", p.typeOfAction],
       ["Bank", p.bank],
       ["Branch", p.branch],
-      ["BAANKNET ID", p.uniqueId ?? String(p.id)],
+      ["Listing ID", p.uniqueId ?? String(p.id)],
     ] as [string, ReactNode][]
   ).filter(([, v]) => v !== null && v !== undefined && v !== "");
 
@@ -73,7 +73,7 @@ async function Detail({ params }: { params: PageProps<"/properties/[id]">["param
 
       {!p.active && (
         <div role="status" className="rounded-card border border-line-soft bg-surface p-4 text-strong">
-          This property is no longer listed on BAANKNET. It may have been sold or withdrawn. <Link href={`/properties?region=${p.region}`}>See similar properties</Link>.
+          The bank no longer lists this property. It may have been sold or withdrawn. <Link href={`/properties?region=${p.region}`}>See similar properties</Link>.
         </div>
       )}
 
@@ -131,8 +131,8 @@ async function Detail({ params }: { params: PageProps<"/properties/[id]">["param
 
           <section className="flex flex-col gap-3 rounded-card border border-line p-5 text-[15px] leading-[1.6] text-body">
             <p className="m-0">
-              <strong className="text-ink">Source:</strong> listed by {p.bank ?? "the bank"} on BAANKNET, the public sector banks&apos; e-auction portal.{" "}
-              <a href={listingUrl(p.id)} target="_blank" rel="noopener noreferrer">View the listing and sale notice on BAANKNET ↗</a>
+              <strong className="text-ink">Source:</strong> published by {p.bank ?? "the bank"} on the banks&apos; e-auction portal.{" "}
+              <a href={listingUrl(p.id)} target="_blank" rel="noopener noreferrer">View the bank's listing and sale notice ↗</a>
             </p>
             <p className="m-0 text-sm text-muted">
               Details are copied as published and may change. ReAsset is not the seller or auctioneer. Bank auction properties are sold on an

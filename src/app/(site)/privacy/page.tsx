@@ -11,7 +11,7 @@ const SECTIONS: [string, string[]][] = [
   ["Who we share it with", ["Our team, and service providers who help us run the website and send email, under confidentiality obligations. We may share information when the law requires it."]],
   ["How long we keep it", ["For as long as we are helping you and for a reasonable period afterwards, unless you ask us to delete it sooner or the law requires us to keep it."]],
   ["Your rights", [`Under the Digital Personal Data Protection Act, 2023, you can ask to see, correct or erase your information, or withdraw consent, by writing to ${brand.email}.`]],
-  ["Listings", ["Property listings are copied from BAANKNET as published by the banks. We do not publish borrower details."]],
+  ["Listings", ["Property listings are taken from sale notices the banks publish on their e-auction portal. We do not publish borrower details."]],
 ];
 
 export default function Privacy() {

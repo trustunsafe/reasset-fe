@@ -37,7 +37,7 @@ export function Footer() {
       </div>
       <div className="mx-auto flex max-w-[1240px] flex-col gap-2 border-t border-white/15 px-6 py-6 text-[13px] leading-[1.6] text-white/60">
         <p className="m-0">
-          Listings are sourced from <a href="https://baanknet.com" target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white">BAANKNET</a>, the public sector banks&apos; e-auction portal.
+          Listings are taken from sale notices published by the banks on their e-auction portal.
           ReAsset is an independent advisor, not a bank or auctioneer. Bids are placed on the bank&apos;s auction portal. Always check the bank&apos;s sale notice before bidding.
         </p>
         <span>© 2026 {brand.name}</span>
