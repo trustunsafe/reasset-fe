@@ -1,7 +1,7 @@
 // Copy shared by the home page and the how-it-works guide.
 
 export const STEPS = [
-  { title: "Find a property", text: "Browse bank auction listings across Delhi NCR, updated every day from the banks' own e-auction portal." },
+  { title: "Find a property", text: "Browse bank auction listings across Delhi NCR, taken from the banks' own e-auction portal." },
   { title: "Inspect and verify", text: "Visit the property on the bank's inspection dates. Check the title, dues and possession status before you commit." },
   { title: "Register and pay EMD", text: "Register on the auction portal, complete KYC, and pay the earnest money deposit (EMD) before the deadline." },
   { title: "Bid online", text: "Bid during the auction window. If you win, pay the balance on the bank's schedule and the bank issues the sale certificate." },

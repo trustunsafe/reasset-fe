@@ -44,7 +44,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/properties"
         <h1 className="m-0 font-heading text-[clamp(28px,3.4vw,40px)] font-extrabold">
           {title} in {s.region ? regionName(s.region) : "Delhi NCR"}
         </h1>
-        <p className="m-0 text-body">{total.toLocaleString("en-IN")} {total === 1 ? "property" : "properties"} · updated daily from BAANKNET</p>
+        <p className="m-0 text-body">{total.toLocaleString("en-IN")} {total === 1 ? "property" : "properties"} · sourced from BAANKNET</p>
       </div>
 
       <form className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] items-end gap-3 rounded-card border border-line bg-surface p-4">

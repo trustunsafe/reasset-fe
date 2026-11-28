@@ -14,7 +14,7 @@ export default async function Home() {
         style={{ background: "radial-gradient(ellipse 60% 60% at 70% 40%, #b9834a22, transparent 70%), linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 56px 56px, #0e1a33" }}>
         <div className={`${container} flex flex-col gap-8 py-[clamp(56px,9vw,112px)]`}>
           <div className="flex max-w-[820px] flex-col gap-5">
-            <div className="text-sm font-semibold tracking-[0.16em] text-gold uppercase">Delhi NCR · Updated daily</div>
+            <div className="text-sm font-semibold tracking-[0.16em] text-gold uppercase">Delhi NCR · Bank auctions</div>
             <h1 className="m-0 font-heading text-[clamp(36px,5.4vw,64px)] leading-[1.06] font-extrabold text-balance">
               Bank auction properties across Delhi NCR.
             </h1>
@@ -46,7 +46,7 @@ export default async function Home() {
             {upcoming.map((p) => <PropertyCard key={p.id} p={p} />)}
           </div>
         ) : (
-          <p className="text-body">New auctions are added every day. <Link href="/properties">Browse all properties</Link>.</p>
+          <p className="text-body">New auctions are added regularly. <Link href="/properties">Browse all properties</Link>.</p>
         )}
       </section>
 

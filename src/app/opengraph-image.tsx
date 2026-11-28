@@ -15,7 +15,7 @@ export default async function OgImage() {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 96, background: brand.colors.navy, color: brand.colors.cream }}>
         { }
         <img src={logo} width={588} height={266} alt="" />
-        <div style={{ marginTop: 64, fontSize: 54, fontWeight: 700, lineHeight: 1.15, maxWidth: 980 }}>Bank auction properties across Delhi NCR, updated daily.</div>
+        <div style={{ marginTop: 64, fontSize: 54, fontWeight: 700, lineHeight: 1.15, maxWidth: 980 }}>Bank auction properties across Delhi NCR.</div>
       </div>
     ),
     size,

@@ -1,4 +1,5 @@
-// Daily BAANKNET → Postgres sync. Run by Vercel Cron (/api/cron/sync) or `pnpm sync`.
+// BAANKNET → Postgres sync. Run manually with `pnpm sync`.
+// ponytail: manual for now; schedule it (Vercel Cron route or GitHub Action calling syncAll) when listings must stay fresh.
 import { and, eq, getTableColumns, lt, sql } from "drizzle-orm";
 import { fetchPage, toRow, type PropertyRow } from "./baanknet.ts";
 import { db, properties, syncRuns } from "./db/index.ts";

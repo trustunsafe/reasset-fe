@@ -44,7 +44,7 @@ export async function deleteEnquiry(fd: FormData) {
   refresh();
 }
 
-/** Hide a listing from the public site (or show it again). Survives the daily sync. */
+/** Hide a listing from the public site (or show it again). Survives future syncs. */
 export async function setHidden(fd: FormData) {
   await requireUser();
   const id = z.coerce.number().int().positive().parse(str(fd, "id"));

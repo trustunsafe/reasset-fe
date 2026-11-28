@@ -18,7 +18,7 @@ export const adminUsers = pgTable("admin_users", {
 });
 
 /**
- * Bank-auction properties synced daily from BAANKNET (src/lib/sync.ts).
+ * Bank-auction properties synced from BAANKNET by `pnpm sync` (src/lib/sync.ts).
  * id = BAANKNET propertyDetailId. Borrower/guarantor/officer details are deliberately not stored.
  * Column names are explicit because the sync upserts with `excluded.<name>`.
  */

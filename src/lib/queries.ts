@@ -4,8 +4,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db, properties } from "./db";
 import { CATEGORIES, REGION_SLUGS } from "./ncr";
 
-// Public reads are cached for up to an hour and refreshed when the daily sync or an admin edit
-// calls revalidateTag/updateTag("properties").
+// Public reads are cached for up to an hour and refreshed right away when an admin edit
+// calls updateTag("properties"). After `pnpm sync`, pages catch up within the hour.
 
 export const RESULTS_PER_PAGE = 24;
 export const BUDGETS = [25e5, 5e6, 1e7, 2e7, 5e7, 1e8] as const;

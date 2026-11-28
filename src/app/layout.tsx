@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
   title: { default: `${brand.name}: Bank auction properties in Delhi NCR`, template: `%s | ${brand.name}` },
   description:
-    "Bank auction (SARFAESI) properties across Delhi, Gurugram, Noida, Ghaziabad and Faridabad, updated daily, with expert help to inspect, verify and bid.",
+    "Bank auction (SARFAESI) properties across Delhi, Gurugram, Noida, Ghaziabad and Faridabad, with expert help to inspect, verify and bid.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

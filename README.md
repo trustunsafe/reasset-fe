@@ -1,6 +1,6 @@
 # ReAsset website
 
-Bank auction properties across Delhi NCR, synced daily from BAANKNET, with enquiry capture and a team dashboard.
+Bank auction properties across Delhi NCR, synced from BAANKNET, with enquiry capture and a team dashboard.
 
 **Stack:** Next.js 16 (App Router, Cache Components), Tailwind CSS 4, PostgreSQL + Drizzle, Auth.js, ZeptoMail, Cloudflare Turnstile. Same base as the CapitAspire site.
 
@@ -23,8 +23,8 @@ pnpm dev
 - `src/lib/sync.ts` pages through Delhi, Haryana and UP (about 120 requests, one at a time with pauses), keeps NCR districts (`src/lib/ncr.ts`), and upserts into `properties`. Listings missing from a complete pass of their state are marked inactive (sold or withdrawn) and drop off the site.
 - **Not stored:** borrower, guarantor and bank-officer names, addresses and phone numbers.
 - Photos are loaded straight from BAANKNET's CDN. Every listing links back to its BAANKNET page and sale notice.
-- Runs daily at 06:00 IST via Vercel Cron (`vercel.json` → `/api/cron/sync`, protected by `CRON_SECRET`). Each run is logged in `sync_runs` and shown on `/admin/properties`.
-- If BAANKNET changes its API, the sync fails loudly (admin shows the error) and the site keeps showing the last good data.
+- **Manual for now:** run `pnpm sync` (with the production `DATABASE_URL` exported) whenever you want fresh listings. A full pass takes about 1.5 minutes. Each run is logged in `sync_runs` and shown on `/admin/properties`. Public pages pick up the new data within an hour.
+- If BAANKNET changes its API, the sync fails loudly (it prints and logs the error) and the site keeps showing the last good data.
 
 ## Where things live
 
@@ -50,8 +50,8 @@ pnpm dev
 
 ## Deploy (Vercel)
 
-1. Set the variables from `.env.example`, including `CRON_SECRET` (any long random string).
-2. `pnpm db:push` against the production database, then `pnpm sync` once from your machine so the site isn't empty until the first cron.
+1. Set the variables from `.env.example`.
+2. `pnpm db:push` against the production database, then `pnpm sync` from your machine to load the listings.
 3. `pnpm admin:add` for the team.
 
 ## Still to do

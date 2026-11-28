@@ -29,7 +29,7 @@ export default async function AdminProperties({ searchParams }: PageProps<"/admi
             <>Last sync {fmtDate(last.startedAt)}: {last.finishedAt ? (last.ok ? <span className="text-success">OK</span> : <span className="text-danger">failed</span>) : "running"}
               {last.kept !== null && <> · {last.kept} NCR listings from {last.fetched} read · {last.deactivated} removed</>}
               {last.error && <div className="text-danger">{last.error}</div>}</>
-          ) : "No sync has run yet. Run pnpm sync, or wait for the daily cron."}
+          ) : "No sync has run yet. Run pnpm sync to pull listings from BAANKNET."}
         </div>
       </div>
 
