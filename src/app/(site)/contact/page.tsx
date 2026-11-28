@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { container, eyebrow } from "@/components/ui";
-import { brand } from "@/lib/brand";
+import { brand, fmtPhone } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Contact us" };
 
@@ -16,7 +16,13 @@ export default function ContactPage() {
           <span className="text-sm text-muted">Email us</span>
           <a href={`mailto:${brand.email}`} className="text-xl font-semibold">{brand.email}</a>
         </div>
-        {/* TODO(client): phone and office address. */}
+        <div className="flex flex-col gap-1.5 border-t border-line pt-5">
+          <span className="text-sm text-muted">Call us</span>
+          {brand.phones.map((n) => (
+            <a key={n} href={`tel:+91${n}`} className="text-xl font-semibold">{fmtPhone(n)}</a>
+          ))}
+        </div>
+        {/* TODO(client): office address. */}
       </div>
       <div className="rounded-panel bg-surface p-[clamp(24px,4vw,40px)]">
         <EnquiryForm />

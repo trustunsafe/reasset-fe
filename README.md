@@ -57,5 +57,5 @@ pnpm dev
 ## Still to do
 
 - Privacy policy is a draft (`src/app/(site)/privacy/page.tsx`); needs the client's text and a grievance officer.
-- Phone number and office address for the contact page.
+- Office address for the contact page.
 - Domain (`reasset.co` assumed from the coming-soon page).

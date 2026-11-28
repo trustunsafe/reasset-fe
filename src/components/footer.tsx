@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand } from "@/lib/brand";
+import { brand, fmtPhone } from "@/lib/brand";
 import { REGIONS } from "@/lib/ncr";
 import { Brand } from "./logo";
 
@@ -30,6 +30,9 @@ export function Footer() {
         <div className="flex flex-col gap-2.5 text-sm">
           <span className={heading}>CONTACT</span>
           <a href={`mailto:${brand.email}`} className="text-white hover:text-gold">{brand.email}</a>
+          {brand.phones.map((n) => (
+            <a key={n} href={`tel:+91${n}`} className="text-white hover:text-gold">{fmtPhone(n)}</a>
+          ))}
         </div>
       </div>
       <div className="mx-auto flex max-w-[1240px] flex-col gap-2 border-t border-white/15 px-6 py-6 text-[13px] leading-[1.6] text-white/60">
