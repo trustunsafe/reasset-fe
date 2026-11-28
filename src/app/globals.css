@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+ * THEME. Every color, font, and radius on the site comes from here.
+ * Components use the semantic names (bg-brand, text-body, border-line...), never hex,
+ * so a re-theme is an edit to this block only.
+ * (Emails and the OG image can't read CSS; their few colors live in src/lib/brand.ts.)
+ */
+@theme {
+  /* Primary navy: buttons, hero, active chips */
+  --color-brand: #0e1a33;
+  --color-brand-hover: #22335a;
+  --color-on-brand: #ffffff;
+  /* Text */
+  --color-ink: #0e1a33; /* headings, strong text */
+  --color-strong: #2a3142;
+  --color-body: #4f5566;
+  --color-muted: #6b7080;
+  /* Copper */
+  --color-copper: #b9834a; /* logo roof, rules, badges (decorative; not for small text on white) */
+  --color-copper-light: #d9b98f; /* text and lines on navy */
+  --color-accent: #8a5a2b; /* eyebrows, links: copper dark enough for text on white */
+  --color-danger: #c4213f;
+  --color-success: #1f7a4d;
+  /* Surfaces */
+  --color-surface: #f6f4f0; /* panels, filters */
+  --color-row-hover: #faf9f6;
+  --color-tint: #f0ede7; /* secondary button hover */
+  --color-footer: #0e1a33;
+  /* Borders */
+  --color-line-header: #e8e5df;
+  --color-line: #e4e1da; /* cards, rows */
+  --color-line-input: #cfcbc2; /* inputs, chips */
+  --color-line-soft: #d9d5cc;
+  --color-line-table: #eeebe5;
+
+  --font-heading: var(--font-montserrat), sans-serif;
+  --font-sans: var(--font-dm-sans), sans-serif;
+
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-panel: 14px;
+
+  --breakpoint-nav: 900px;
+}
+
+@layer base {
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  input[type="checkbox"] {
+    accent-color: var(--color-brand);
+  }
+}
