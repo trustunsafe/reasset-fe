@@ -5,7 +5,6 @@ import { regionFor } from "./ncr.ts";
 export const BAANKNET_URL = "https://baanknet.com";
 const API = `${BAANKNET_URL}/api/v1/property/detail/property-filter`;
 export const PAGE_SIZE = 50; // what their own site requests per page, at most
-export const listingUrl = (id: number) => `${BAANKNET_URL}/property-detail/${id}`;
 
 /** The subset of a BAANKNET listing (`_source`) we use. */
 export type BaanknetListing = {

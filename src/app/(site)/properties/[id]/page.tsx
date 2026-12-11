@@ -5,7 +5,6 @@ import { Suspense, type ReactNode } from "react";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { AuctionBadge, priceOf, PropertyPhoto } from "@/components/property-card";
 import { container } from "@/components/ui";
-import { listingUrl } from "@/lib/baanknet";
 import { fmtDate, inr, inrFull } from "@/lib/format";
 import { regionName } from "@/lib/ncr";
 import { getProperty } from "@/lib/queries";
@@ -131,8 +130,7 @@ async function Detail({ params }: { params: PageProps<"/properties/[id]">["param
 
           <section className="flex flex-col gap-3 rounded-card border border-line p-5 text-[15px] leading-[1.6] text-body">
             <p className="m-0">
-              <strong className="text-ink">Source:</strong> published by {p.bank ?? "the bank"} on the banks&apos; e-auction portal.{" "}
-              <a href={listingUrl(p.id)} target="_blank" rel="noopener noreferrer">View the bank's listing and sale notice ↗</a>
+              <strong className="text-ink">Source:</strong> published by {p.bank ?? "the bank"} on the banks&apos; e-auction portal. For the sale notice or a site visit, talk to our advisors.
             </p>
             <p className="m-0 text-sm text-muted">
               Details are copied as published and may change. ReAsset is not the seller or auctioneer. Bank auction properties are sold on an
