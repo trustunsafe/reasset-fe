@@ -12,9 +12,9 @@ export default async function OgImage() {
   const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), "src/assets/logo-reversed.png"))).toString("base64")}`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 96, background: brand.colors.navy, color: brand.colors.cream }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 96, background: brand.colors.indigo, color: "#FFFFFF" }}>
         { }
-        <img src={logo} width={588} height={266} alt="" />
+        <img src={logo} width={685} height={200} alt="" />
         <div style={{ marginTop: 64, fontSize: 54, fontWeight: 700, lineHeight: 1.15, maxWidth: 980 }}>Bank auction properties across Delhi NCR.</div>
       </div>
     ),

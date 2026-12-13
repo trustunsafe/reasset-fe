@@ -7,32 +7,31 @@
  * (Emails and the OG image can't read CSS; their few colors live in src/lib/brand.ts.)
  */
 @theme {
-  /* Primary navy: buttons, hero, active chips */
-  --color-brand: #0e1a33;
-  --color-brand-hover: #22335a;
+  /* Primary indigo (logo letters): buttons, hero, active chips */
+  --color-brand: #292075;
+  --color-brand-hover: #1d1659;
   --color-on-brand: #ffffff;
   /* Text */
-  --color-ink: #0e1a33; /* headings, strong text */
-  --color-strong: #2a3142;
-  --color-body: #4f5566;
-  --color-muted: #6b7080;
-  /* Gold (from the logo) */
-  --color-gold: #c9971f; /* roof, rules, badges (with navy text), eyebrows on navy. Not for small text on white */
-  --color-cream: #f7f1e3; /* logo letters on navy */
-  --color-accent: #86620f; /* eyebrows and links on white: gold darkened for contrast */
+  --color-ink: #1f1859; /* headings, strong text: logo indigo, a touch deeper */
+  --color-strong: #2c2a45;
+  --color-body: #4d4c63;
+  --color-muted: #6a6980;
+  /* Sky blue (logo roof) */
+  --color-sky: #00b5ef; /* roof, rules, badges (with indigo text), eyebrows on indigo. Not for small text on white */
+  --color-accent: #0b6fa4; /* eyebrows and links on white: sky darkened for contrast (5.5:1) */
   --color-danger: #c4213f;
   --color-success: #1f7a4d;
   /* Surfaces */
-  --color-surface: #f6f4f0; /* panels, filters */
-  --color-row-hover: #faf9f6;
-  --color-tint: #f0ede7; /* secondary button hover */
-  --color-footer: #0e1a33;
+  --color-surface: #f4f5fa; /* panels, filters */
+  --color-row-hover: #f9f9fc;
+  --color-tint: #eceef7; /* secondary button hover */
+  --color-footer: #1d1659;
   /* Borders */
-  --color-line-header: #e8e5df;
-  --color-line: #e4e1da; /* cards, rows */
-  --color-line-input: #cfcbc2; /* inputs, chips */
-  --color-line-soft: #d9d5cc;
-  --color-line-table: #eeebe5;
+  --color-line-header: #e5e6ef;
+  --color-line: #e2e3ec; /* cards, rows */
+  --color-line-input: #c9cbd9; /* inputs, chips */
+  --color-line-soft: #d6d8e4;
+  --color-line-table: #ecedf4;
 
   --font-heading: var(--font-montserrat), sans-serif;
   --font-sans: var(--font-dm-sans), sans-serif;

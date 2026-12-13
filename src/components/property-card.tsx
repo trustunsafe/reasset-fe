@@ -9,7 +9,7 @@ export function PropertyPhoto({ src, alt, className = "" }: { src?: string; alt:
     <img src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" className={`object-cover ${className}`} />
   ) : (
     <div className={`flex items-center justify-center bg-surface ${className}`} aria-hidden>
-      <svg viewBox="0 0 100 100" className="h-1/3 w-1/3 opacity-25"><path d="M0 100 L50 0 L100 100 Z M22 100 L50 44 L78 100 Z" fill="#0E1A33" fillRule="evenodd" /></svg>
+      <svg viewBox="0 0 100 100" className="h-1/3 w-1/3 opacity-25"><path d="M0 100 L50 0 L100 100 Z M22 100 L50 44 L78 100 Z" fill="#292075" fillRule="evenodd" /></svg>
     </div>
   );
 }
@@ -21,7 +21,7 @@ export const priceOf = (p: Pick<Card, "price" | "reservePrice">) =>
 export function AuctionBadge({ at, upcoming }: { at: Date | null; upcoming: boolean }) {
   if (!at) return null;
   return (
-    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${upcoming ? "bg-gold text-ink" : "bg-surface text-muted"}`}>
+    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${upcoming ? "bg-sky text-ink" : "bg-surface text-muted"}`}>
       {upcoming ? `Auction ${fmtDay(at)}` : "Auction held"}
     </span>
   );

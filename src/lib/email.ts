@@ -52,9 +52,9 @@ export async function sendWithRetry(label: string, mail: Mail, attempts = 3) {
 }
 
 const c = brand.colors;
-const layout = (body: string) => `<!doctype html><html><body style="margin:0;padding:24px;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:${c.navy}">
+const layout = (body: string) => `<!doctype html><html><body style="margin:0;padding:24px;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:${c.indigo}">
 <div style="max-width:560px;margin:0 auto">
-<div style="margin-bottom:24px"><div style="font-weight:800;font-size:24px;letter-spacing:0.02em;color:${c.navy}">RE<span style="color:${c.gold}">A</span>SSET</div><div style="font-weight:600;font-size:10px;letter-spacing:0.2em;color:${c.navy};margin-top:4px"><span style="color:${c.gold}">—</span> BANK AUCTIONS · PROPERTY ADVISORS <span style="color:${c.gold}">—</span></div></div>
+<div style="margin-bottom:24px"><div style="font-weight:800;font-size:26px;color:${c.indigo}">Re<span style="color:${c.sky}">A</span>sset</div><div style="font-weight:600;font-size:10px;letter-spacing:0.2em;color:${c.indigo};margin-top:4px">REALTY · AUCTION · INVESTMENT</div></div>
 ${body}
 <p style="margin-top:32px;font-size:13px;color:${c.muted};border-top:1px solid ${c.line};padding-top:16px">${esc(brand.name)} · ${esc(brand.tagline)}<br><a href="mailto:${brand.email}" style="color:${c.accent}">${brand.email}</a> · ${brand.phones.map(fmtPhone).join(" · ")}</p>
 </div></body></html>`;
@@ -69,7 +69,7 @@ const table = (rows: [string, string][]) =>
 export function teamEmail(subject: string, rows: [string, string][], link: string): Omit<Mail, "to"> {
   return {
     subject,
-    html: layout(table(rows) + `<p style="margin-top:24px"><a href="${esc(link)}" style="background:${c.navy};color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600">Open in dashboard</a></p>`),
+    html: layout(table(rows) + `<p style="margin-top:24px"><a href="${esc(link)}" style="background:${c.indigo};color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600">Open in dashboard</a></p>`),
     text: rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\n${link}`,
   };
 }
