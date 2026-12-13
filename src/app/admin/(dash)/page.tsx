@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AutoSubmitSelect, ConfirmButton } from "@/components/admin-ui";
+import { AutoSubmitSelect, ConfirmButton, BaanknetLink } from "@/components/admin-ui";
 import { deleteEnquiry, updateEnquiryStatus } from "@/lib/admin-actions";
 import { listEnquiries } from "@/lib/admin-queries";
 import { requireUser } from "@/lib/dal";
@@ -57,6 +57,8 @@ export default async function EnquiriesPage({ searchParams }: PageProps<"/admin"
               <div className="mt-3 text-sm">
                 Property: <Link href={`/properties/${m.propertyId}`} target="_blank">{m.property ?? `#${m.propertyId}`}</Link>
                 {m.bank && <span className="text-muted"> · {m.bank}</span>}
+                {m.uniqueId && <span className="text-muted"> · {m.uniqueId} · </span>}
+                <BaanknetLink uniqueId={m.uniqueId} />
               </div>
             )}
             {m.message && <p className="m-0 mt-3 whitespace-pre-wrap text-[15px] leading-[1.6] text-strong">{m.message}</p>}

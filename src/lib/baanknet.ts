@@ -4,6 +4,9 @@ import { regionFor } from "./ncr.ts";
 
 export const BAANKNET_URL = "https://baanknet.com";
 const API = `${BAANKNET_URL}/api/v1/property/detail/property-filter`;
+// Admin-only. BAANKNET detail pages need a code we don't get, and their search can't be linked to,
+// so the admin copies the Property ID and pastes it into this page's search box.
+export const BAANKNET_SEARCH = `${BAANKNET_URL}/property-listing`;
 export const PAGE_SIZE = 50; // what their own site requests per page, at most
 
 /** The subset of a BAANKNET listing (`_source`) we use. */

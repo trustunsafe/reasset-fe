@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BaanknetLink } from "@/components/admin-ui";
 import { btnPrimary, input } from "@/components/ui";
 import { setHidden } from "@/lib/admin-actions";
 import { ADMIN_PAGE, lastSyncs, listPropertiesAdmin } from "@/lib/admin-queries";
@@ -35,7 +36,7 @@ export default async function AdminProperties({ searchParams }: PageProps<"/admi
 
       <form className="flex flex-wrap items-end gap-3 rounded-card border border-line bg-white p-4 text-sm">
         <label className="flex min-w-[220px] flex-1 flex-col gap-1 font-semibold">Search
-          <input name="q" defaultValue={f.q} placeholder="Title, locality, bank, ID or pincode" className={small} />
+          <input name="q" defaultValue={f.q} placeholder="Title, locality, bank, ID, BAANKNET ID or pincode" className={small} />
         </label>
         <label className="flex flex-col gap-1 font-semibold">Area
           <select name="region" defaultValue={f.region ?? ""} className={small}>
@@ -62,7 +63,7 @@ export default async function AdminProperties({ searchParams }: PageProps<"/admi
           <tbody>
             {rows.map((p) => (
               <tr key={p.id} className={`border-t border-line-table ${p.hidden || !p.active ? "text-muted" : ""}`}>
-                <td className={`${td} whitespace-nowrap`}>{p.id}</td>
+                <td className={`${td} whitespace-nowrap`}>{p.id}{p.uniqueId && <div className="text-xs text-muted">{p.uniqueId}</div>}</td>
                 <td className={`${td} min-w-[260px]`}>
                   <Link href={`/properties/${p.id}`} target="_blank">{p.heading}</Link>
                   {!p.active && <span className="ml-2 rounded-full bg-surface px-2 py-0.5 text-xs">Off BAANKNET</span>}
@@ -73,7 +74,8 @@ export default async function AdminProperties({ searchParams }: PageProps<"/admi
                 <td className={`${td} whitespace-nowrap`}>{p.auctionStart ? fmtDay(p.auctionStart) : "—"}</td>
                 <td className={td}>{p.bank ?? "—"}</td>
                 <td className={`${td} whitespace-nowrap`}>{p.listedAt ? fmtDay(p.listedAt) : "—"}</td>
-                <td className={td}>
+                <td className={`${td} flex flex-col items-start gap-1.5`}>
+                  <BaanknetLink uniqueId={p.uniqueId} />
                   <form action={setHidden}>
                     <input type="hidden" name="id" value={p.id} />
                     <input type="hidden" name="hidden" value={p.hidden ? "0" : "1"} />

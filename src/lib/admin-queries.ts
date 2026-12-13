@@ -14,7 +14,7 @@ export async function listEnquiries(sp: SP) {
   const [rows, counts] = await Promise.all([
     db.select({
       id: enquiries.id, fullName: enquiries.fullName, mobile: enquiries.mobile, email: enquiries.email, message: enquiries.message,
-      status: enquiries.status, createdAt: enquiries.createdAt, propertyId: enquiries.propertyId, property: properties.heading, bank: properties.bank,
+      status: enquiries.status, createdAt: enquiries.createdAt, propertyId: enquiries.propertyId, property: properties.heading, bank: properties.bank, uniqueId: properties.uniqueId,
     })
       .from(enquiries).leftJoin(properties, eq(enquiries.propertyId, properties.id))
       .where(status ? eq(enquiries.status, status) : undefined).orderBy(desc(enquiries.createdAt)).limit(200),
@@ -31,11 +31,11 @@ export async function listPropertiesAdmin(sp: SP) {
   if (f.region) c.push(eq(properties.region, f.region));
   if (f.show === "hidden") c.push(eq(properties.hidden, true));
   if (f.show === "inactive") c.push(eq(properties.active, false));
-  if (f.q) c.push(/^\d+$/.test(f.q) ? or(eq(properties.id, Number(f.q)), ilike(properties.pincode, like(f.q))) : or(ilike(properties.heading, like(f.q)), ilike(properties.locality, like(f.q)), ilike(properties.bank, like(f.q)), ilike(properties.city, like(f.q))));
+  if (f.q) c.push(/^\d+$/.test(f.q) ? or(eq(properties.id, Number(f.q)), ilike(properties.pincode, like(f.q))) : or(ilike(properties.uniqueId, like(f.q)), ilike(properties.heading, like(f.q)), ilike(properties.locality, like(f.q)), ilike(properties.bank, like(f.q)), ilike(properties.city, like(f.q))));
   const w = and(...c);
   const [rows, [{ total }]] = await Promise.all([
     db.select({
-      id: properties.id, heading: properties.heading, region: properties.region, city: properties.city, price: properties.price, reservePrice: properties.reservePrice,
+      id: properties.id, uniqueId: properties.uniqueId, heading: properties.heading, region: properties.region, city: properties.city, price: properties.price, reservePrice: properties.reservePrice,
       auctionStart: properties.auctionStart, bank: properties.bank, active: properties.active, hidden: properties.hidden, listedAt: properties.listedAt,
     }).from(properties).where(w).orderBy(desc(properties.listedAt), desc(properties.id)).limit(ADMIN_PAGE).offset((f.page - 1) * ADMIN_PAGE),
     db.select({ total: count() }).from(properties).where(w),
